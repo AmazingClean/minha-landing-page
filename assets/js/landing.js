@@ -199,7 +199,7 @@
             Telefone: dados.telefone,
             Email: dados.email || '(não indicou)',
             'Serviço': dados.servico || '(não indicou)',
-            'Página': 'Landing page (orcamento)',
+            'Página': document.body.classList.contains('lp-contacto') ? 'Página de contacto (contacto.html)' : 'Landing page (orcamento)',
             Dispositivo: dispositivo(),
             'Horário': modo() === 'telefone' ? 'Dentro do horário telefónico' : 'Fora do horário telefónico'
         }, ORIGEM);
@@ -248,6 +248,15 @@
      * Cartões que pré-selecionam o serviço
      * ------------------------------------------------------------------ */
     var primeiro = $('#pedido');
+    if (primeiro) {
+        var servicoQuery = new URLSearchParams(window.location.search).get('servico');
+        if (servicoQuery) {
+            var selQuery = $('select[name="servico"]', primeiro);
+            if (selQuery && selQuery.querySelector('option[value="' + servicoQuery + '"]')) {
+                selQuery.value = servicoQuery;
+            }
+        }
+    }
     $$('[data-servico]').forEach(function (a) {
         a.addEventListener('click', function () {
             if (!primeiro) return;
