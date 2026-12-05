@@ -329,13 +329,26 @@ a.lp-aval-mini:hover { background: rgba(255,255,255,.14); border-color: rgba(255
 .lp-fim-grelha { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: clamp(32px, 6vw, 88px); align-items: center; }
 .lp-fim-texto h2 { font-size: clamp(34px, 5vw, 62px); margin: 14px 0 20px; max-width: 14ch; }
 .lp-fim-texto h2 em { color: var(--agua-clara); }
-.lp-fim-texto > p:not(.olho):not(.lp-fim-tel-r):not(.lp-fim-hor) { font-size: 18px; color: rgba(255,255,255,.76); max-width: 44ch; }
+.lp-fim-texto > p:not(.olho):not(.lp-fim-tel-r):not(.lp-fim-hor):not(.lp-fim-nota) { font-size: 18px; color: rgba(255,255,255,.76); max-width: 44ch; }
 .lp-fim-tel-r { margin-top: 36px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.56); }
 .lp-fim-tel { display: inline-flex; align-items: center; gap: 14px; margin-top: 8px; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -.04em; line-height: 1; }
 .lp-fim-tel .ico { padding: 12px; width: 1.2em; height: 1.2em; font-size: .75em; border-radius: 50%; background: var(--lume); color: #fff; }
 .lp-fim-tel:hover { color: var(--agua-clara); }
 .lp-fim-hor { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; color: rgba(255,255,255,.62); }
 .lp-fim-hor .ico { font-size: 17px; color: var(--agua-clara); }
+
+/* Página de contacto dedicada (.lp-contacto) */
+.lp-contacto { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--tinta); }
+.lp-contacto main { flex: 1; display: flex; }
+.lp-contacto .lp-fim {
+    width: 100%; display: flex; align-items: center;
+    padding-block: clamp(40px, 6vw, 72px);
+}
+.lp-contacto .lp-fim-texto h1 { font-size: clamp(34px, 5vw, 62px); margin: 14px 0 20px; max-width: 14ch; }
+.lp-contacto .lp-fim-texto h1 em { font-style: normal; color: var(--agua-clara); }
+.lp-contacto .lp-fim-texto > .lp-fim-nota { margin-top: 12px; font-size: 14px; color: rgba(255,255,255,.68); max-width: 44ch; }
+.lp-contacto .lp-fim-nota a { color: rgba(255,255,255,.78); text-decoration: underline; text-underline-offset: 3px; }
+.lp-contacto .lp-fim-nota a:hover { color: #fff; }
 
 /* ---------- 6. Rodapé e barra do telemóvel --------------------------------- */
 
@@ -416,8 +429,13 @@ a.lp-aval-mini:hover { background: rgba(255,255,255,.14); border-color: rgba(255
     .lp-hero-ou .ico { color: var(--agua-clara); }
 
     /* o formulário do topo fica só com o essencial; ligar e WhatsApp já estão acima */
-    #pedido .lp-ou, #pedido .lp-alt { display: none; }
-    .lp-campo--email, .lp-mais { display: none !important; }
+    .lp:not(.lp-contacto) #pedido .lp-ou,
+    .lp:not(.lp-contacto) #pedido .lp-alt { display: none; }
+    .lp:not(.lp-contacto) .lp-campo--email,
+    .lp:not(.lp-contacto) .lp-mais { display: none !important; }
+    .lp-contacto .lp-fim { padding-block: 28px 36px; }
+    .lp-contacto .lp-fim-texto h1 { max-width: none; font-size: clamp(32px, 8.8vw, 44px); }
+    .lp-contacto .lp-fim-tel-r { margin-top: 24px; }
     .lp-linha { grid-template-columns: minmax(0, 1fr); }
     .lp-form-cab { padding-block: 18px 16px; margin-bottom: 16px; }
     .lp-heroi--aval .lp-pontos { display: none; }
