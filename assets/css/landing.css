@@ -34,6 +34,15 @@
 .lp-cab-tel .ico { color: var(--agua-clara); font-size: 18px; }
 .lp-cab-tel:hover b { color: var(--agua-clara); }
 .lp-cab-tel-r { white-space: nowrap; }
+.lp-cab-tel-txt { display: grid; gap: 2px; line-height: 1.05; }
+.lp-cab-tel-custo { font-size: 10px; font-weight: 500; letter-spacing: 0; color: rgba(255,255,255,.72); white-space: nowrap; }
+html:not([data-modo="mensagem"]) .lp-cab-tel-custo { color: rgba(255,255,255,.9); }
+.lp-tel-custo { font-size: 12px; line-height: 1.35; color: var(--tinta-45); }
+.lp-tel-custo--form { margin-top: 8px; text-align: center; }
+.lp-tel-custo--escuro { color: rgba(255,255,255,.68); }
+.lp-fim-tel-bloco { display: grid; gap: 6px; justify-items: start; }
+.lp-tel-nota { font-size: 12px; font-weight: 400; color: rgba(255,255,255,.68); }
+.lp-hero-custo { grid-column: 1 / -1; text-align: center; font-size: 12px; color: rgba(255,255,255,.72); }
 
 /* ---------- 2. Herói + formulário ------------------------------------------ */
 
@@ -240,6 +249,7 @@ a.lp-aval-mini:hover { background: rgba(255,255,255,.14); border-color: rgba(255
 .lp-dados .ico { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: #E4F3F5; color: var(--agua); }
 .lp-dados li:last-child { font-weight: 500; color: var(--tinta-70); }
 .lp-servico .btn { align-self: flex-start; }
+.lp-servico-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
 /* Fotografias de trabalhos */
 .lp-galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
@@ -350,6 +360,20 @@ a.lp-aval-mini:hover { background: rgba(255,255,255,.14); border-color: rgba(255
 .lp-contacto .lp-fim-nota a { color: rgba(255,255,255,.78); text-decoration: underline; text-underline-offset: 3px; }
 .lp-contacto .lp-fim-nota a:hover { color: #fff; }
 
+/* Página de serviço dedicada (.lp-servico-pagina) */
+.lp-servico-heroi .heroi-corpo { padding-top: clamp(32px, 4.5vw, 56px); padding-bottom: clamp(40px, 5vw, 56px); }
+.lp-servico-heroi .lp-selos { margin: 18px 0 14px; }
+.lp-servico-heroi h1 { margin-top: 0; }
+.lp-servico-heroi .entrada { margin-bottom: 26px; }
+.lp-servico-heroi .ctas + .lp-tel-custo { margin-top: 10px; }
+.lp-servico-heroi .factos { margin-top: 36px; }
+.lp-servico-artigo { grid-template-columns: minmax(0, 1fr) 420px; gap: clamp(36px, 5vw, 72px); }
+.lp-servico-artigo .prosa { max-width: none; }
+@media (max-width: 1080px) {
+    .lp-servico-artigo { grid-template-columns: minmax(0, 1fr); }
+    .lp-servico-artigo .lp-form { max-width: 560px; }
+}
+
 /* ---------- 6. Rodapé e barra do telemóvel --------------------------------- */
 
 .lp-rodape { background: #07090A; color: rgba(255,255,255,.58); padding-block: 34px; font-size: 13px; }
@@ -405,7 +429,7 @@ a.lp-aval-mini:hover { background: rgba(255,255,255,.14); border-color: rgba(255
     .lp { padding-bottom: 84px; }
     .lp-barra { display: flex; }
     .lp-cab-in { height: 60px; }
-    .lp-cab-tel-r, .lp-cab-tel b { display: none; }
+    .lp-cab-tel-r, .lp-cab-tel b, .lp-cab-tel-custo { display: none; }
     .lp-cab-tel { width: 42px; height: 42px; justify-content: center; border-radius: 50%; background: rgba(255,255,255,.12); }
     .lp-cab-tel .ico { color: #fff; }
     .lp-cab-acoes { gap: 10px; }
@@ -430,12 +454,20 @@ a.lp-aval-mini:hover { background: rgba(255,255,255,.14); border-color: rgba(255
 
     /* o formulário do topo fica só com o essencial; ligar e WhatsApp já estão acima */
     .lp:not(.lp-contacto) #pedido .lp-ou,
-    .lp:not(.lp-contacto) #pedido .lp-alt { display: none; }
+    .lp:not(.lp-contacto) #pedido .lp-alt,
+    .lp:not(.lp-contacto) #pedido .lp-tel-custo--form { display: none; }
     .lp:not(.lp-contacto) .lp-campo--email,
     .lp:not(.lp-contacto) .lp-mais { display: none !important; }
     .lp-contacto .lp-fim { padding-block: 28px 36px; }
     .lp-contacto .lp-fim-texto h1 { max-width: none; font-size: clamp(32px, 8.8vw, 44px); }
     .lp-contacto .lp-fim-tel-r { margin-top: 24px; }
+    .lp-servico-heroi .heroi-corpo { padding-top: 22px; padding-bottom: 36px; }
+    .lp-servico-heroi .lp-selos { margin: 12px 0 10px; }
+    .lp-servico-heroi h1 { font-size: clamp(31px, 9vw, 40px); margin-bottom: 12px; max-width: none; }
+    .lp-servico-heroi .entrada { font-size: 15px; margin-bottom: 16px; }
+    .lp-servico-heroi .ctas, .lp-servico-heroi .ctas + .lp-tel-custo { display: none; }
+    .lp-servico-heroi .lp-hero-contacto { display: grid; }
+    .lp-servico-heroi .factos { margin-top: 28px; padding-top: 20px; }
     .lp-linha { grid-template-columns: minmax(0, 1fr); }
     .lp-form-cab { padding-block: 18px 16px; margin-bottom: 16px; }
     .lp-heroi--aval .lp-pontos { display: none; }
