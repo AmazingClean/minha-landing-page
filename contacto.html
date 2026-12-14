@@ -28,8 +28,8 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/site.css">
-    <link rel="stylesheet" href="assets/css/landing.css">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261213">
+    <link rel="stylesheet" href="assets/css/landing.css?v=20261213">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://googletagmanager.com/gtag/js?id=G-1BK9EJC9Z5"></script>
@@ -48,7 +48,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
         <div class="env lp-cab-in">
             <a href="index.html" class="marca" aria-label="Limparte — página inicial">LIMPARTE<span>.</span></a>
             <div class="lp-cab-acoes">
-                <a href="tel:+351912320585" class="lp-cab-tel" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg><span class="lp-cab-tel-r">Ligar</span> <b>912 320 585</b></a>
+                <a href="tel:+351912320585" class="lp-cab-tel" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg><span class="lp-cab-tel-txt"><span><span class="lp-cab-tel-r">Ligar</span> <b>912 320 585</b></span><small class="lp-cab-tel-custo">Chamada para rede móvel nacional</small></span></a>
                 <a href="#pedido" class="btn btn-linha btn-pequeno lp-b-form">Visita grátis</a>
                 <a href="https://wa.me/351912320585?text=Ol%C3%A1!%20Vi%20a%20vossa%20p%C3%A1gina%20de%20contacto%20e%20gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis." class="btn btn-wa btn-pequeno lp-m-msg" target="_blank" rel="noopener" data-evento="click_whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> WhatsApp</a>
             </div>
@@ -66,7 +66,10 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                     <p class="lp-fim-tel-r lp-m-tel">Prefere falar? Ligue-nos</p>
                     <p class="lp-fim-tel-r lp-m-msg">Escreva-nos agora</p>
                     <div class="lp-fim-contactos">
-                        <a href="tel:+351912320585" class="lp-fim-tel" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg> 912 320 585</a>
+                        <div class="lp-fim-tel-bloco">
+                            <a href="tel:+351912320585" class="lp-fim-tel" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg> 912 320 585</a>
+                            <p class="lp-tel-custo lp-tel-custo--escuro">Chamada para rede móvel nacional</p>
+                        </div>
                         <a href="https://wa.me/351912320585?text=Ol%C3%A1!%20Vi%20a%20vossa%20p%C3%A1gina%20de%20contacto%20e%20gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis." class="btn btn-wa lp-fim-wa" target="_blank" rel="noopener" data-evento="click_whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> Escrever no WhatsApp</a>
                     </div>
                     <p class="lp-fim-hor"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg> <span>Atendimento telefónico: de segunda a sexta, das 9h às 19h</span></p>
@@ -132,6 +135,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                             <a class="btn btn-contorno lp-a-tel" href="tel:+351912320585" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg> Ligar 912 320 585</a>
                             <a class="btn btn-wa lp-a-wa" href="https://wa.me/351912320585?text=Ol%C3%A1!%20Vi%20a%20vossa%20p%C3%A1gina%20de%20contacto%20e%20gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis." target="_blank" rel="noopener" data-evento="click_whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> WhatsApp</a>
                         </div>
+                        <p class="lp-tel-custo lp-tel-custo--form">Chamada para rede móvel nacional</p>
                     </div>
                     <div class="lp-sucesso" hidden tabindex="-1" role="status" aria-live="polite">
                         <div class="lp-sucesso-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-visto"/></svg></div>
@@ -151,7 +155,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
             <a href="index.html" class="marca" aria-label="Limparte — página inicial">LIMPARTE<span>.</span></a>
             <div class="lp-rodape-txt">
                 <p>© 2026 Amazingclean, Unipessoal Lda · NIPC 517410281 · R. da Cova da Andorinha 1080, 4570-425 Póvoa de Varzim</p>
-                <p><a href="mailto:geral@limparte.com.pt">geral@limparte.com.pt</a> · <a href="politica-privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> · <a href="index.html">Página principal</a></p>
+                <p><a href="mailto:geral@limparte.com.pt">geral@limparte.com.pt</a> · <a href="politica-privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de reclamações</a> · <a href="index.html">Página principal</a></p>
             </div>
         </div>
     </footer>
