@@ -199,7 +199,7 @@
             Telefone: dados.telefone,
             Email: dados.email || '(não indicou)',
             'Serviço': dados.servico || '(não indicou)',
-            'Página': document.body.classList.contains('lp-contacto') ? 'Página de contacto (contacto.html)' : 'Landing page (orcamento)',
+            'Página': document.body.dataset.pagina || (document.body.classList.contains('lp-contacto') ? 'Página de contacto (contacto.html)' : 'Landing page (orcamento)'),
             Dispositivo: dispositivo(),
             'Horário': modo() === 'telefone' ? 'Dentro do horário telefónico' : 'Fora do horário telefónico'
         }, ORIGEM);
