@@ -44,8 +44,13 @@
 
     function evento(nome, dados) {
         try {
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push(Object.assign({ event: nome, dispositivo: dispositivo(), modo: modo() }, dados || {}));
+            var payload = Object.assign({ dispositivo: dispositivo(), modo: modo() }, dados || {});
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', nome, payload);
+            } else {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push(Object.assign({ event: nome }, payload));
+            }
         } catch (e) { /* medir nunca pode estragar a página */ }
     }
 
