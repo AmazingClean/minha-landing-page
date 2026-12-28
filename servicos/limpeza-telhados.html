@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <script>(function(){var C={"a":540,"f":1140,"d":["seg","ter","qua","qui","sex"],"m":"auto"};
+function parado(y,m,d){if((' 1-1 4-25 5-1 6-10 6-29 8-15 10-5 11-1 12-1 12-8 12-24 12-25 12-31 ').indexOf(' '+m+'-'+d+' ')>-1)return true;
+var a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,k=Math.floor((a+11*h+22*l)/451),t=h+l-7*k+114,
+p=Date.UTC(y,Math.floor(t/31)-1,t%31+1),n=Math.round((Date.UTC(y,m-1,d)-p)/864e5);return n===-47||n===-2||n===0||n===60}
 function modo(){var q=/[?&]modo=(telefone|mensagem)\b/.exec(location.search);if(q)return q[1];if(C.m!=='auto')return C.m;
-var d,n;try{var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});
-d=({Mon:'seg',Tue:'ter',Wed:'qua',Thu:'qui',Fri:'sex',Sat:'sab',Sun:'dom'})[o.weekday];n=(+o.hour)*60+(+o.minute)}
-catch(e){var t=new Date();d=['dom','seg','ter','qua','qui','sex','sab'][t.getDay()];n=t.getHours()*60+t.getMinutes()}
-return(C.d.indexOf(d)>-1&&n>=C.a&&n<C.f)?'telefone':'mensagem'}
+var d,n,x0;try{var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});
+d=({Mon:'seg',Tue:'ter',Wed:'qua',Thu:'qui',Fri:'sex',Sat:'sab',Sun:'dom'})[o.weekday];n=(+o.hour)*60+(+o.minute);x0=parado(+o.year,+o.month,+o.day)}
+catch(e){var t=new Date();d=['dom','seg','ter','qua','qui','sex','sab'][t.getDay()];n=t.getHours()*60+t.getMinutes();x0=parado(t.getFullYear(),t.getMonth()+1,t.getDate())}
+return(!x0&&C.d.indexOf(d)>-1&&n>=C.a&&n<C.f)?'telefone':'mensagem'}
 window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo())})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Limpeza de Telhados no Norte Litoral | Sem Alta Pressão e Impermeabilização | Limparte</title>
-    <meta name="description" content="Lavagem e impermeabilização de telhados sem alta pressão no Norte Litoral. Proteção máxima da telha com os melhores produtos e técnicas recomendadas.">
+    <title>Limpeza de Telhados no Porto, Braga e Norte | Limparte</title>
+    <meta name="description" content="Lavagem e impermeabilização de telhados sem alta pressão, com garantia escrita. Porto, Braga e todo o Norte. Visita combinada consigo e orçamento por escrito.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://limparte.com.pt/servicos/limpeza-telhados.html">
     <meta name="author" content="Amazingclean, Unipessoal Lda">
@@ -21,24 +24,24 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_PT">
     <meta property="og:site_name" content="Limparte">
-    <meta property="og:title" content="Limpeza de Telhados no Norte Litoral | Sem Alta Pressão e Impermeabilização | Limparte">
-    <meta property="og:description" content="Lavagem e impermeabilização de telhados sem alta pressão no Norte Litoral. Proteção máxima da telha com os melhores produtos e técnicas recomendadas.">
+    <meta property="og:title" content="Limpeza de Telhados no Porto, Braga e Norte | Limparte">
+    <meta property="og:description" content="Lavagem e impermeabilização de telhados sem alta pressão, com garantia escrita. Porto, Braga e todo o Norte. Visita combinada consigo e orçamento por escrito.">
     <meta property="og:url" content="https://limparte.com.pt/servicos/limpeza-telhados.html">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1635424710928-0544e8512eae?auto=format&fit=crop&q=75&w=1200">
+    <meta property="og:image" content="https://limparte.com.pt/media/limparte-partilha.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Limpeza de Telhados no Norte Litoral | Sem Alta Pressão e Impermeabilização | Limparte">
-    <meta name="twitter:description" content="Lavagem e impermeabilização de telhados sem alta pressão no Norte Litoral. Proteção máxima da telha com os melhores produtos e técnicas recomendadas.">
-    <meta name="twitter:image" content="https://images.unsplash.com/photo-1635424710928-0544e8512eae?auto=format&fit=crop&q=75&w=1200">
+    <meta name="twitter:title" content="Limpeza de Telhados no Porto, Braga e Norte | Limparte">
+    <meta name="twitter:description" content="Lavagem e impermeabilização de telhados sem alta pressão, com garantia escrita. Porto, Braga e todo o Norte. Visita combinada consigo e orçamento por escrito.">
+    <meta name="twitter:image" content="https://limparte.com.pt/media/limparte-partilha.jpg">
 
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <meta name="theme-color" content="#0C0E10">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/site.css?v=20261213">
-    <link rel="stylesheet" href="../assets/css/landing.css?v=20261213">
+    <link rel="stylesheet" href="../assets/css/site.css?v=20261229">
+    <link rel="stylesheet" href="../assets/css/landing.css?v=20261229">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://googletagmanager.com/gtag/js?id=G-1BK9EJC9Z5"></script>
@@ -153,10 +156,10 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
             },
             {
                 "@type": "Question",
-                "name": "Conseguem limpar o telhado e as fachadas na mesma intervenção?",
+                "name": "Conseguem lavar o telhado e as fachadas na mesma intervenção?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Sim, e é a opção mais prática e económica — aproveita-se a mesma deslocação e montagem de acesso."
+                    "text": "Sim, e é a opção mais económica — o acesso e a montagem são aproveitados em conjunto. Veja também a nossa página dedicada à limpeza de fachadas."
                 }
             }
         ]
@@ -181,7 +184,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
     <main id="conteudo">
         <section class="heroi heroi--servico lp-servico-heroi">
             <div class="heroi-fundo">
-                <img src="https://images.unsplash.com/photo-1635424710928-0544e8512eae?auto=format&fit=crop&q=75&w=1800" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+                <img src="../media/telhado-1200.webp" srcset="../media/telhado-640.webp 640w, ../media/telhado-1200.webp 1200w, ../media/telhado-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1598" fetchpriority="high" decoding="async">
             </div>
             <div class="heroi-veu"></div>
 
@@ -193,7 +196,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                 </nav>
 
                 <div class="lp-selos">
-                    <p class="lp-selo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#l-casa"/></svg>Visita técnica 100% grátis</p>
+                    <p class="lp-selo"><svg class="ico" aria-hidden="true" focusable="false"><use href="#l-casa"/></svg>Visita técnica grátis</p>
                     <p class="lp-estado"><i class="lp-pulso" aria-hidden="true"></i><span class="lp-m-tel">Atendemos agora</span><span class="lp-m-msg">Fora do horário telefónico</span></p>
                 </div>
 
@@ -211,7 +214,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                     <a class="btn btn-lume lp-b-tel" href="tel:+351912320585" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg> Ligar agora</a>
                     <a class="btn btn-wa lp-b-wa" href="https://wa.me/351912320585?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis%20para%3A%20Limpeza%20de%20Telhados." target="_blank" rel="noopener" data-evento="click_whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> WhatsApp</a>
                     <p class="lp-hero-custo lp-m-tel">Chamada para rede móvel nacional</p>
-                    <p class="lp-hero-ligar lp-m-msg"><span>Prefere ligar? Atendemos de segunda a sexta, das 9h às 19h:</span> <a href="tel:+351912320585" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg> 912 320 585</a> <span class="lp-tel-nota">(chamada para rede móvel nacional)</span></p>
+                    <p class="lp-hero-ligar lp-m-msg"><span>Prefere ligar? Atendemos de segunda a sexta, das 9h às 19h, exceto feriados e dias festivos:</span> <a href="tel:+351912320585" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg> 912 320 585</a> <span class="lp-tel-nota">(chamada para rede móvel nacional)</span></p>
                     <a href="#pedido" class="lp-hero-ou">ou deixe o seu contacto <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg></a>
                 </div>
 
@@ -229,7 +232,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                 <article class="prosa">
 <p>Um telhado coberto de musgo não é um problema de estética. É um problema de água. O musgo e os líquenes funcionam como uma esponja: retêm humidade permanentemente em contacto com a telha, mantêm-na saturada entre chuvadas e impedem que seque. No Litoral Norte, onde temos humidade relativa alta quase todo o ano e ciclos de gelo ocasionais no interior, essa água presa dilata dentro dos poros da cerâmica e vai microfissurando o material de dentro para fora.</p>
 
-<p>Ao mesmo tempo, as raízes dos líquenes agarram-se quimicamente ao vidrado da telha. Quando finalmente alguém decide limpar — normalmente à pressão, a sério, e à pressa — arranca o vidrado com elas. A telha fica porosa, absorve mais água do que antes, e passa a ganhar musgo mais depressa. É a razão pela qual muita gente diz que "depois de lavar, voltou pior".</p>
+<p>Ao mesmo tempo, as raízes dos líquenes agarram-se quimicamente ao vidrado da telha. Quando finalmente alguém decide limpar — normalmente com alta pressão e à pressa — arranca o vidrado com elas. A telha fica porosa, absorve mais água do que antes, e passa a ganhar musgo mais depressa. É a razão pela qual muita gente diz que "depois de lavar, voltou pior".</p>
 
 <div class="nota">
     <p><strong>Proteção máxima, sem alta pressão:</strong> nunca utilizamos alta pressão no seu telhado. O telhado é lavado e impermeabilizado com os melhores produtos e técnicas recomendadas, assegurando máxima qualidade e dedicação em cada detalhe para um trabalho bem feito.</p>
@@ -288,7 +291,9 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
 
 <h2>Quando repetir</h2>
 
-<p>Com lavagem sem alta pressão e impermeabilização executadas com rigor, uma cobertura no Litoral Norte mantém-se protegida durante <strong>três a cinco anos</strong>. Telhados muito sombreados, rodeados de pinheiros ou virados a norte ficam no limite inferior desse intervalo. Coberturas expostas ao sol e ao vento aguentam mais. Uma inspeção visual anual — que fazemos sem custo na zona onde operamos — chega para confirmar que tudo continua em perfeito estado.</p>
+<p>Com lavagem sem alta pressão e impermeabilização executadas com rigor, uma cobertura no Litoral Norte mantém-se protegida durante <strong>três a cinco anos</strong>. Telhados muito sombreados, rodeados de pinheiros ou virados a norte ficam no limite inferior desse intervalo. Coberturas expostas ao sol e ao vento aguentam mais. Uma inspeção visual por ano chega para confirmar que tudo continua em perfeito estado.</p>
+
+                    <div class="nota"><p><strong>Garantia escrita de 5 anos.</strong> Se o musgo voltar nos 2 primeiros anos, tratamos sem custo. Do 3.º ao 5.º ano, paga só metade do valor inicial. As condições ficam escritas na sua proposta. <a href="../index.html#zonas">Saber mais</a>.</p></div>
                 </article>
 
                 <aside class="lateral">
@@ -297,7 +302,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                             <header class="lp-form-cab">
                                 <h2 class="lp-form-titulo">Peça a sua visita técnica grátis</h2>
                                 <p class="lp-form-sub lp-m-tel">Leva 30 segundos. Respondemos em 24 horas úteis.</p>
-                                <p class="lp-form-sub lp-form-sub--fora lp-m-msg"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg><span>Estamos fora do horário telefónico. Deixe o pedido e respondemos assim que abrirmos.</span></p>
+                                <p class="lp-form-sub lp-form-sub--fora lp-m-msg"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg><span>Estamos fora do horário telefónico. Deixe o pedido e respondemos em 24 horas úteis.</span></p>
                             </header>
                             <form novalidate method="post" action="#"
                                   data-ok-titulo="Pedido recebido!" data-ok-texto="Obrigado, {nome}. Entramos em contacto consigo dentro de 24 horas úteis para marcar a visita."
@@ -331,7 +336,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                                             <option value="limpeza-paineis-solares">Limpeza de Painéis Solares</option>
                                             <option value="pequenas-obras-remodelacoes">Pequenas Obras e Remodelações</option>
                                             <option value="vidros-altura-pavimentos">Vidros em Altura e Pavimentos</option>
-                                            <option value="aconselhamento">Não sei — preciso de aconselhamento</option>
+                                            <option value="trabalhos-altura">Trabalhos e Limpezas em Altura</option><option value="aconselhamento">Não sei — preciso de aconselhamento</option>
                                         </select>
                                         <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg>
                                     </div>
@@ -420,14 +425,14 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                         </div>
                         <a href="https://wa.me/351912320585?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis%20para%3A%20Limpeza%20de%20Telhados." class="btn btn-wa lp-fim-wa" target="_blank" rel="noopener" data-evento="click_whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> Escrever no WhatsApp</a>
                     </div>
-                    <p class="lp-fim-hor"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg> <span>Atendimento telefónico: de segunda a sexta, das 9h às 19h</span></p>
+                    <p class="lp-fim-hor"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg> <span>Atendimento telefónico: de segunda a sexta, das 9h às 19h, exceto feriados e dias festivos</span></p>
                 </div>
                 <div class="lp-form" id="pedido-fim" data-lp-form>
                     <div class="lp-form-corpo">
                         <header class="lp-form-cab">
                             <h2 class="lp-form-titulo">Pedir visita técnica grátis</h2>
                             <p class="lp-form-sub lp-m-tel">Preencha e entramos em contacto consigo.</p>
-                            <p class="lp-form-sub lp-form-sub--fora lp-m-msg"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg><span>Estamos fora do horário telefónico. Deixe o pedido e respondemos assim que abrirmos.</span></p>
+                            <p class="lp-form-sub lp-form-sub--fora lp-m-msg"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg><span>Estamos fora do horário telefónico. Deixe o pedido e respondemos em 24 horas úteis.</span></p>
                         </header>
                         <form novalidate method="post" action="#"
                               data-ok-titulo="Pedido recebido!" data-ok-texto="Obrigado, {nome}. Entramos em contacto consigo dentro de 24 horas úteis para marcar a visita."
@@ -461,7 +466,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                                         <option value="limpeza-paineis-solares">Limpeza de Painéis Solares</option>
                                         <option value="pequenas-obras-remodelacoes">Pequenas Obras e Remodelações</option>
                                         <option value="vidros-altura-pavimentos">Vidros em Altura e Pavimentos</option>
-                                        <option value="aconselhamento">Não sei — preciso de aconselhamento</option>
+                                        <option value="trabalhos-altura">Trabalhos e Limpezas em Altura</option><option value="aconselhamento">Não sei — preciso de aconselhamento</option>
                                     </select>
                                     <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg>
                                 </div>
@@ -512,7 +517,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
         <a href="#pedido" class="btn btn-contorno lp-bb-form">Visita grátis</a>
     </div>
 
-    <script src="../assets/js/config.js"></script>
-    <script src="../assets/js/landing.js?v=20261222" defer></script>
+    <script src="../assets/js/config.js?v=20261229"></script>
+    <script src="../assets/js/landing.js?v=20261229" defer></script>
 </body>
 </html>
