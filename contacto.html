@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <script>(function(){var C={"a":540,"f":1140,"d":["seg","ter","qua","qui","sex"],"m":"auto"};
+function parado(y,m,d){if((' 1-1 4-25 5-1 6-10 6-29 8-15 10-5 11-1 12-1 12-8 12-24 12-25 12-31 ').indexOf(' '+m+'-'+d+' ')>-1)return true;
+var a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,k=Math.floor((a+11*h+22*l)/451),t=h+l-7*k+114,
+p=Date.UTC(y,Math.floor(t/31)-1,t%31+1),n=Math.round((Date.UTC(y,m-1,d)-p)/864e5);return n===-47||n===-2||n===0||n===60}
 function modo(){var q=/[?&]modo=(telefone|mensagem)\b/.exec(location.search);if(q)return q[1];if(C.m!=='auto')return C.m;
-var d,n;try{var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});
-d=({Mon:'seg',Tue:'ter',Wed:'qua',Thu:'qui',Fri:'sex',Sat:'sab',Sun:'dom'})[o.weekday];n=(+o.hour)*60+(+o.minute)}
-catch(e){var t=new Date();d=['dom','seg','ter','qua','qui','sex','sab'][t.getDay()];n=t.getHours()*60+t.getMinutes()}
-return(C.d.indexOf(d)>-1&&n>=C.a&&n<C.f)?'telefone':'mensagem'}
+var d,n,x0;try{var o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});
+d=({Mon:'seg',Tue:'ter',Wed:'qua',Thu:'qui',Fri:'sex',Sat:'sab',Sun:'dom'})[o.weekday];n=(+o.hour)*60+(+o.minute);x0=parado(+o.year,+o.month,+o.day)}
+catch(e){var t=new Date();d=['dom','seg','ter','qua','qui','sex','sab'][t.getDay()];n=t.getHours()*60+t.getMinutes();x0=parado(t.getFullYear(),t.getMonth()+1,t.getDate())}
+return(!x0&&C.d.indexOf(d)>-1&&n>=C.a&&n<C.f)?'telefone':'mensagem'}
 window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo())})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto direto | Pedir visita técnica grátis | Limparte</title>
-    <meta name="description" content="Peça a sua visita técnica gratuita hoje. Fale connosco por telefone, WhatsApp ou formulário e receba orçamento por escrito em 24 horas úteis no Norte Litoral.">
+    <meta name="description" content="Peça a sua visita técnica gratuita hoje. Fale connosco por telefone, WhatsApp ou formulário e receba o orçamento por escrito. Respondemos em 24 horas úteis.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://limparte.com.pt/contacto.html">
     <meta property="og:url" content="https://limparte.com.pt/contacto.html">
@@ -20,16 +23,17 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
     <meta property="og:locale" content="pt_PT">
     <meta property="og:site_name" content="Limparte">
     <meta property="og:title" content="Contacto direto | Pedir visita técnica grátis | Limparte">
-    <meta property="og:description" content="Peça a sua visita técnica gratuita hoje. Fale connosco por telefone, WhatsApp ou formulário e receba orçamento por escrito em 24 horas úteis no Norte Litoral.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1635424710928-0544e8512eae?auto=format&fit=crop&q=75&w=1200">
+    <meta property="og:description" content="Peça a sua visita técnica gratuita hoje. Fale connosco por telefone, WhatsApp ou formulário e receba o orçamento por escrito. Respondemos em 24 horas úteis.">
+    <meta property="og:image" content="https://limparte.com.pt/media/limparte-partilha.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <meta name="theme-color" content="#0C0E10">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/site.css?v=20261213">
-    <link rel="stylesheet" href="assets/css/landing.css?v=20261213">
+    <link rel="stylesheet" href="assets/css/site.css?v=20261229">
+    <link rel="stylesheet" href="assets/css/landing.css?v=20261229">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://googletagmanager.com/gtag/js?id=G-1BK9EJC9Z5"></script>
@@ -72,7 +76,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                         </div>
                         <a href="https://wa.me/351912320585?text=Ol%C3%A1!%20Vi%20a%20vossa%20p%C3%A1gina%20de%20contacto%20e%20gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis." class="btn btn-wa lp-fim-wa" target="_blank" rel="noopener" data-evento="click_whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> Escrever no WhatsApp</a>
                     </div>
-                    <p class="lp-fim-hor"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg> <span>Atendimento telefónico: de segunda a sexta, das 9h às 19h</span></p>
+                    <p class="lp-fim-hor"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg> <span>Atendimento telefónico: de segunda a sexta, das 9h às 19h, exceto feriados e dias festivos</span></p>
                     <p class="lp-fim-nota">Vamos ao local, avaliamos o problema e só avançamos se compensar.</p>
                 </div>
 
@@ -81,7 +85,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                         <header class="lp-form-cab">
                             <h2 class="lp-form-titulo">Pedir visita técnica grátis</h2>
                             <p class="lp-form-sub lp-m-tel">Leva 30 segundos. Respondemos em 24 horas úteis.</p>
-                            <p class="lp-form-sub lp-form-sub--fora lp-m-msg"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg><span>Estamos fora do horário telefónico. Deixe o pedido e respondemos assim que abrirmos.</span></p>
+                            <p class="lp-form-sub lp-form-sub--fora lp-m-msg"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-relogio"/></svg><span>Estamos fora do horário telefónico. Deixe o pedido e respondemos em 24 horas úteis.</span></p>
                         </header>
                         <form novalidate method="post" action="#"
                               data-ok-titulo="Pedido recebido!" data-ok-texto="Obrigado, {nome}. Entramos em contacto consigo dentro de 24 horas úteis para marcar a visita."
@@ -115,7 +119,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                                         <option value="limpeza-paineis-solares">Limpeza de Painéis Solares</option>
                                         <option value="pequenas-obras-remodelacoes">Pequenas Obras e Remodelações</option>
                                         <option value="vidros-altura-pavimentos">Vidros em Altura e Pavimentos</option>
-                                        <option value="aconselhamento">Não sei — preciso de aconselhamento</option>
+                                        <option value="trabalhos-altura">Trabalhos e Limpezas em Altura</option><option value="aconselhamento">Não sei — preciso de aconselhamento</option>
                                     </select>
                                     <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg>
                                 </div>
@@ -166,7 +170,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
         <a href="#pedido" class="btn btn-contorno lp-bb-form">Visita grátis</a>
     </div>
 
-    <script src="assets/js/config.js"></script>
-    <script src="assets/js/landing.js?v=20261222" defer></script>
+    <script src="assets/js/config.js?v=20261229"></script>
+    <script src="assets/js/landing.js?v=20261229" defer></script>
 </body>
 </html>
