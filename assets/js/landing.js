@@ -1,8 +1,8 @@
 /* ==========================================================================
    Limparte v2 — página de destino (orcamento.html)
    ==========================================================================
-   - Valida e envia o formulário (Formspree, ou WhatsApp se ainda não estiver
-     configurado — o pedido nunca se perde).
+   - Valida e envia o formulário por email (Google Apps Script, endereço em
+     config.js › emailEndpoint). Sem endereço, abre o WhatsApp como antes.
    - Pré-seleciona o serviço quando se toca num cartão.
    - Guarda a origem da campanha (utm_*, gclid, fbclid) e envia-a com o pedido.
    - Regista eventos no dataLayer (Google Tag Manager / GA4):
@@ -16,7 +16,7 @@
     'use strict';
 
     var CFG = (window.LIMPARTE_CONFIG && window.LIMPARTE_CONFIG.geral) || {};
-    var ENDPOINT = CFG.formspreeEndpoint || '';
+    var ENDPOINT = CFG.emailEndpoint || '';
     var WHATSAPP = CFG.whatsapp || '351912320585';
 
     var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -91,7 +91,7 @@
         return /^[29]\d{8}$/.test(d);
     }
     function emailValido(v) {
-        return !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim());
+        return !v || /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]{2,}$/.test(v);
     }
 
     function marcar(campo, invalido) {
@@ -99,9 +99,19 @@
         if (invalido) campo.setAttribute('aria-invalid', 'true'); else campo.removeAttribute('aria-invalid');
     }
 
-    function mostrarErro(form, msg, campo) {
+    function mostrarErro(form, msg, campo, urlWa) {
         var caixa = $('.lp-erro', form);
         caixa.textContent = msg;
+        if (urlWa) {
+            var a = document.createElement('a');
+            a.href = urlWa;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.className = 'lp-erro-wa';
+            a.setAttribute('data-evento', 'click_whatsapp');
+            a.textContent = 'Enviar por WhatsApp, já escrito';
+            caixa.appendChild(a);
+        }
         caixa.hidden = false;
         if (campo) campo.focus();
     }
@@ -167,13 +177,12 @@
     }
 
     function enviar(form, cartao) {
+        if ($('.lp-enviar', form).disabled) return;      // já está a enviar
         limparErro(form);
         var f = form.elements;
         var nome = f.nome.value.trim();
         var telefone = f.telefone.value.trim();
-        var email = f.email.value.trim();
-
-        if (f._gotcha && f._gotcha.value) return;       // robô: finge que correu bem, não envia
+        var email = f.email.value.trim().replace(/[\s.,;]+$/, '');      // vírgula ou ponto a mais no fim
 
         if (nome.length < 2) { marcar(f.nome, true); return mostrarErro(form, form.dataset.erroNome, f.nome); }
         if (!telefoneValido(telefone)) { marcar(f.telefone, true); return mostrarErro(form, form.dataset.erroTelefone, f.telefone); }
@@ -185,7 +194,10 @@
         var urlWa = linkWhatsApp(mensagemWhatsApp(dados));
         var leadEvento = { servico: servico || 'nao_indicado', metodo: ENDPOINT ? 'formulario' : 'whatsapp' };
 
-        // Sem Formspree: o pedido segue por WhatsApp, já escrito.
+        // Campo escondido preenchido: quase sempre é um robô. Se for uma pessoa (preenchimento automático), fica com o WhatsApp.
+        if (f._gotcha && f._gotcha.value) return mostrarErro(form, form.dataset.erroEnvio, null, urlWa);
+
+        // Sem endereço de email configurado: o pedido segue por WhatsApp, já escrito.
         if (!ENDPOINT) {
             evento('generate_lead', leadEvento);
             window.open(urlWa, '_blank', 'noopener');
@@ -198,29 +210,44 @@
         botao.disabled = true;
         botao.innerHTML = '<span class="spin" aria-hidden="true"></span> ' + form.dataset.aEnviar;
 
-        var corpo = Object.assign({
-            _subject: 'Novo pedido de visita — página de destino',
-            Nome: dados.nome,
-            Telefone: dados.telefone,
-            Email: dados.email || '(não indicou)',
-            'Serviço': dados.servico || '(não indicou)',
-            'Página': document.body.dataset.pagina || (document.body.classList.contains('lp-contacto') ? 'Página de contacto (contacto.html)' : 'Landing page (orcamento)'),
-            Dispositivo: dispositivo(),
-            'Horário': modo() === 'telefone' ? 'Dentro do horário telefónico' : 'Fora do horário telefónico'
-        }, ORIGEM);
+        var corpo = {
+            nome: dados.nome,
+            telefone: dados.telefone,
+            email: dados.email,
+            servico: dados.servico,
+            pagina: document.body.dataset.pagina || (document.body.classList.contains('lp-contacto') ? 'Página de contacto (contacto.html)' : 'Landing page (orcamento)'),
+            dispositivo: dispositivo(),
+            horario: modo() === 'telefone' ? 'Dentro do horário telefónico' : 'Fora do horário telefónico',
+            origem: ORIGEM
+        };
+        // Repetir o mesmo pedido (ex.: a rede falhou a meio) leva o mesmo id, para não chegarem dois emails.
+        var assinatura = JSON.stringify(dados);
+        if (form._assinatura !== assinatura) {
+            form._assinatura = assinatura;
+            form._id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+        }
+        corpo.id = form._id;
 
+        var corte = window.AbortController ? new AbortController() : null;
+        var relogio = corte && setTimeout(function () { corte.abort(); }, 25000);
+
+        // Sem cabeçalho Content-Type próprio: o Google não aceita o pedido prévio (CORS) que o JSON obrigaria.
         fetch(ENDPOINT, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify(corpo)
+            body: JSON.stringify(corpo),
+            signal: corte ? corte.signal : undefined
         }).then(function (r) {
             if (!r.ok) throw new Error('Resposta ' + r.status);
+            return r.json();
+        }).then(function (r) {
+            if (!r || r.ok !== true) throw new Error('Pedido recusado: ' + (r && r.erro));
             evento('generate_lead', leadEvento);
             mostrarSucesso(cartao, form, dados, false, urlWa);
         }).catch(function (erro) {
             console.warn('[Limparte] Falha no envio do formulário:', erro);
-            mostrarErro(form, form.dataset.erroEnvio);
+            mostrarErro(form, form.dataset.erroEnvio, null, urlWa);
         }).then(function () {
+            clearTimeout(relogio);
             botao.disabled = false;
             botao.innerHTML = htmlOriginal;
         });
@@ -257,7 +284,7 @@
         var servicoQuery = new URLSearchParams(window.location.search).get('servico');
         if (servicoQuery) {
             var selQuery = $('select[name="servico"]', primeiro);
-            if (selQuery && selQuery.querySelector('option[value="' + servicoQuery + '"]')) {
+            if (selQuery && Array.prototype.some.call(selQuery.options, function (o) { return o.value === servicoQuery; })) {
                 selQuery.value = servicoQuery;
             }
         }
