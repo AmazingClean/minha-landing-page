@@ -678,7 +678,17 @@ html:not([data-modo="mensagem"]) .lp-fim-tel .ico { width: 46px; height: 46px; p
 .lp-foto-art figcaption { margin-top: 10px; font-size: 13.5px; color: var(--tinta-70); }
 @media (min-width: 1081px) {
     .lp-foto-art { display: none; } /* no computador a mesma foto já se vê bem no topo */
-    [data-pagina*="Painéis"] .lp-servico-heroi .heroi-fundo { left: 50%; }
+    :is([data-pagina*="Painéis"], [data-pagina*="Altura"]) .lp-servico-heroi .heroi-fundo { left: 50%; }
     [data-pagina*="Painéis"] .lp-servico-heroi .heroi-fundo img { object-position: 38% 50%; }
-    [data-pagina*="Painéis"] .lp-servico-heroi .heroi-veu { background: linear-gradient(90deg, var(--tinta) 50%, rgba(12,14,16,.7) 58%, rgba(12,14,16,.1) 72%), linear-gradient(180deg, transparent 55%, rgba(12,14,16,.8) 100%); }
+    :is([data-pagina*="Painéis"], [data-pagina*="Altura"]) .lp-servico-heroi .heroi-veu { background: linear-gradient(90deg, var(--tinta) 50%, rgba(12,14,16,.7) 58%, rgba(12,14,16,.1) 72%), linear-gradient(180deg, transparent 55%, rgba(12,14,16,.8) 100%); }
 }
+
+/* Página dos trabalhos em altura: fotografias de obra e antes/depois */
+@media (min-width: 1081px) { [data-pagina*="Altura"] .lp-servico-heroi .heroi-fundo img { object-position: 60% 50%; } }
+.lp-obra { margin: 26px 0 34px; }
+.lp-obra img { display: block; width: 100%; height: auto; border-radius: var(--raio); }
+.lp-obra figcaption { margin-top: 10px; font-size: 13.5px; color: var(--tinta-70); }
+.lp-par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lp-par > div { position: relative; }
+.lp-par b { position: absolute; left: 10px; bottom: 10px; padding: 6px 12px; border-radius: 99px; background: rgba(12,14,16,.82); color: #fff; font-size: 13.5px; line-height: 1.2; }
+[data-pagina*="Altura"] .lp-tab th:first-child { width: 38%; }
