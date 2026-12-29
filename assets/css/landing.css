@@ -704,3 +704,20 @@ html:not([data-modo="mensagem"]) .lp-fim-tel .ico { width: 46px; height: 46px; p
 .prosa ol { display: grid; gap: 12px; margin: 0 0 24px; padding: 0; list-style: none; counter-reset: passo; }
 .prosa ol li { counter-increment: passo; padding-left: 36px; }
 .prosa ol li::before { content: counter(passo); left: 0; top: .18em; width: 24px; height: 24px; background: var(--agua); color: #fff; font-size: 13px; font-weight: 700; line-height: 24px; text-align: center; }
+
+/* Página dos vidros e pavimentos */
+.lp-predio > svg { max-width: 440px; margin: 0 auto; }
+.prosa .lp-predio .lp-painel-par p { margin-top: 18px; padding-top: 12px; border-top: 4px solid #0A6673; }
+.prosa .lp-predio .lp-painel-par .grua { border-top-color: #E8940C; }
+[data-pagina*="Vidros"] .lp-tab th:first-child { width: 38%; }
+@media (min-width: 1081px) {
+    [data-pagina*="Vidros"] .lp-servico-heroi .heroi-fundo { left: 50%; }
+    [data-pagina*="Vidros"] .lp-servico-heroi .heroi-fundo img { object-position: 60% 50%; }
+    [data-pagina*="Vidros"] .lp-servico-heroi .heroi-veu { background: linear-gradient(90deg, var(--tinta) 50%, rgba(12,14,16,.7) 58%, rgba(12,14,16,.1) 72%), linear-gradient(180deg, transparent 55%, rgba(12,14,16,.8) 100%); }
+}
+.lp-par--junto { gap: 0; }
+.lp-par--junto > div:first-child img { border-radius: var(--raio) 0 0 var(--raio); }
+.lp-par--junto > div:last-child img { border-radius: 0 var(--raio) var(--raio) 0; }
+@media (max-width: 340px) { .lp-painel-par { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lp-painel-par b { font-size: 13.5px; } }
+@media (max-width: 340px) { .lp-cab .lp-cab-acoes { gap: 6px; } .lp-cab .lp-cab-acoes .btn-wa { padding-left: 14px; padding-right: 14px; } }
+.lp-obra--baixa img { aspect-ratio: 16/9; object-fit: cover; object-position: 50% 100%; }
