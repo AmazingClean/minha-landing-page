@@ -516,10 +516,12 @@ html[data-modo="mensagem"] .lp-fim-tel .ico { width: 36px; height: 36px; padding
 }
 
 /* Serviços */
-.lp-servicos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.lp-servicos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.lp-servicos > .lp-servico { grid-column: span 2; }
+.lp-servicos > .lp-servico--largo { grid-column: span 3; }
 .lp-servico { display: flex; flex-direction: column; background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--linha); transition: transform .2s ease, box-shadow .2s ease; }
 .lp-servico:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(12,14,16,.1); }
-.lp-servico img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--papel-2); }
+.lp-servico img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--papel-2); }
 .lp-servico-corpo { display: flex; flex-direction: column; gap: 10px; flex: 1; padding: 22px 22px 24px; }
 .lp-servico h3 { font-size: 20px; letter-spacing: -.03em; line-height: 1.2; }
 .lp-servico-corpo > p { font-size: 14.5px; color: var(--tinta-70); }
@@ -529,12 +531,11 @@ html[data-modo="mensagem"] .lp-fim-tel .ico { width: 36px; height: 36px; padding
 .lp-dados li:last-child { font-weight: 500; color: var(--tinta-70); }
 .lp-servico .btn { align-self: flex-start; }
 .lp-servico-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.lp-servico--largo { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
-.lp-servico--largo img { height: 100%; aspect-ratio: auto; min-height: 320px; }
-.lp-servico--largo .lp-servico-corpo { justify-content: center; padding: clamp(24px, 4vw, 52px); gap: 14px; }
-.lp-servico--largo h3 { font-size: clamp(22px, 2.6vw, 32px); }
+/* Os dois últimos serviços: lado a lado, com a fotografia a toda a largura do cartão */
+.lp-servico--largo img { aspect-ratio: 3 / 2; }
+.lp-servico--largo .lp-servico-corpo { padding: 28px 30px 30px; gap: 12px; }
+.lp-servico--largo h3 { font-size: 26px; }
 .lp-servico--largo .lp-servico-corpo > p { font-size: 16px; }
-.lp-servico--largo .lp-dados { margin-top: 4px; }
 
 /* Garantia e zonas */
 .lp-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -566,8 +567,10 @@ html[data-modo="mensagem"] .lp-fim-tel .ico { width: 36px; height: 36px; padding
 
 .lp-fotos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
 .lp-fotos figure { position: relative; overflow: hidden; border-radius: 20px; background: var(--papel-2); grid-column: span 7; }
-.lp-fotos figure:nth-child(4n+2), .lp-fotos figure:nth-child(4n+3) { grid-column: span 5; }
+.lp-fotos figure:nth-child(2), .lp-fotos figure:nth-child(6), .lp-fotos figure:nth-child(9), .lp-fotos figure:nth-child(10), .lp-fotos figure:nth-child(13) { grid-column: span 5; }
+.lp-fotos .lp-alta { grid-column: span 4; }
 .lp-fotos img { width: 100%; height: clamp(260px, 29vw, 380px); object-fit: cover; }
+@media (min-width: 721px) { .lp-fotos .lp-alta img { height: auto; aspect-ratio: 4 / 5; } }
 .lp-fotos figcaption { position: absolute; inset: auto 0 0; padding: 44px 20px 16px; background: linear-gradient(180deg, transparent, rgba(12,14,16,.8)); color: #fff; font-size: 15px; font-weight: 600; line-height: 1.35; }
 
 /* Porquê a Limparte */
@@ -621,7 +624,10 @@ body:has(.lp-404) { background: var(--tinta); }
     .lp-fotos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--gutter); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .lp-fotos::-webkit-scrollbar { display: none; }
     .lp-fotos figure { flex: 0 0 78vw; scroll-snap-align: start; }
-    .lp-fotos img { height: 300px; }
+    .lp-fotos img { height: 340px; }
+    .lp-fotos .lp-alta img { object-position: 50% 20%; }
+    .lp-fotos img[src*="grafiti-vapor"] { object-position: 22% 50%; }
+    .lp-fotos img[src*="grua-carrinha"] { object-position: 24% 50%; }
     .lp-cabeca .lp-nota { width: 100%; }
 
     .lp-comp { padding: 22px 20px; }
@@ -651,8 +657,7 @@ html:not([data-modo="mensagem"]) .lp-fim-tel .ico { width: 46px; height: 46px; p
 }
 @media (max-width: 1080px) { [data-pagina*="Fachadas"] .lp-servico-heroi .heroi-fundo img { object-position: 30% 0; } }
 
-@media (max-width: 1080px) { .lp-servicos { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 720px) { .lp-servico--largo { display: flex; } .lp-servico--largo img { height: auto; min-height: 0; aspect-ratio: 16 / 10; } .lp-servico--largo .lp-servico-corpo { padding: 22px 22px 24px; gap: 10px; } .lp-servico--largo h3 { font-size: 20px; } .lp-servico--largo .lp-servico-corpo > p { font-size: 14.5px; } }
+@media (max-width: 1080px) { .lp-servicos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lp-servicos > .lp-servico, .lp-servicos > .lp-servico--largo { grid-column: auto; } .lp-servico--largo img { aspect-ratio: 4 / 3; } .lp-servico--largo .lp-servico-corpo { padding: 22px 22px 24px; gap: 10px; } .lp-servico--largo h3 { font-size: 20px; } .lp-servico--largo .lp-servico-corpo > p { font-size: 14.5px; } }
 @media (max-width: 640px) { .lp-servicos { grid-template-columns: minmax(0, 1fr); } }
 .lp-quem--so { display: block; max-width: 860px; text-align: center; }
 .lp-quem--so div > p:not(.olho) { margin: 0 auto; }
@@ -721,3 +726,16 @@ html:not([data-modo="mensagem"]) .lp-fim-tel .ico { width: 46px; height: 46px; p
 @media (max-width: 340px) { .lp-painel-par { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lp-painel-par b { font-size: 13.5px; } }
 @media (max-width: 340px) { .lp-cab .lp-cab-acoes { gap: 6px; } .lp-cab .lp-cab-acoes .btn-wa { padding-left: 14px; padding-right: 14px; } }
 .lp-obra--baixa img { aspect-ratio: 16/9; object-fit: cover; object-position: 50% 100%; }
+
+/* Página dos grafítis */
+[data-pagina*="Grafítis"] .lp-tab th:first-child { width: 38%; }
+@media (min-width: 1081px) {
+    [data-pagina*="Grafítis"] .lp-servico-heroi .heroi-fundo { left: 50%; }
+    [data-pagina*="Grafítis"] .lp-servico-heroi .heroi-fundo img { object-position: 12% 50%; }
+    [data-pagina*="Grafítis"] .lp-servico-heroi .heroi-veu { background: linear-gradient(90deg, var(--tinta) 50%, rgba(12,14,16,.6) 56%, rgba(12,14,16,.05) 68%), linear-gradient(180deg, transparent 60%, rgba(12,14,16,.75) 100%); }
+}
+/* Antes e depois na galeria da página inicial */
+.lp-fotos .lp-fotos-par { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.lp-fotos-par > div { position: relative; }
+.lp-fotos-par b { position: absolute; z-index: 1; left: 12px; top: 12px; padding: 6px 12px; border-radius: 99px; background: rgba(12,14,16,.82); color: #fff; font-size: 13.5px; line-height: 1.2; }
+@media (max-width: 720px) { .lp-fotos .lp-fotos-par { flex-basis: 86vw; } }
