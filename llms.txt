@@ -1,0 +1,25 @@
+# Limparte
+
+> Empresa de limpeza técnica de telhados, fachadas e trabalhos em altura, com sede na Póvoa de Varzim (Portugal). Trabalha no Norte (Porto, Braga, Viana do Castelo) e no Centro (Aveiro, Coimbra, Leiria), com gruas e plataforma elevatória próprias.
+
+- Contacto: telefone e WhatsApp +351 912 320 585, email geral@limparte.com.pt
+- Horário de atendimento: segunda a sexta, das 9h às 19h, exceto feriados e dias festivos
+- Orçamento por escrito, depois de uma visita técnica. A visita é grátis, regra geral; se a deslocação tiver algum custo, é dito antes de marcar. O site não tem preços.
+- Resposta aos pedidos dentro de 24 horas úteis
+- Empresa: Amazingclean, Unipessoal Lda, NIPC 517410281
+
+## Serviços
+
+- [Limpeza de Telhados](https://limparte.com.pt/servicos/limpeza-telhados.html): Musgo, líquenes e impermeabilização, sem alta pressão. Garantia escrita de 5 anos contra o regresso do musgo (sem custo nos 2 primeiros anos; do 3.º ao 5.º, paga-se metade do valor inicial).
+- [Limpeza de Fachadas](https://limparte.com.pt/servicos/limpeza-fachadas.html): Capoto, reboco, pedra e vidro, em moradias e prédios.
+- [Limpeza de Caleiras](https://limparte.com.pt/servicos/caleiras-impermeabilizacao.html): Limpeza, reparação e impermeabilização de caleiras.
+- [Limpeza de Painéis Solares](https://limparte.com.pt/servicos/limpeza-paineis-solares.html): Água desmineralizada e escovas macias, sem detergentes.
+- [Limpeza de Vidros](https://limparte.com.pt/servicos/vidros-altura-pavimentos.html): Vidros em altura, por fora, e lavagem de garagens, rampas e calçada.
+- [Limpeza de Grafítis](https://limparte.com.pt/servicos/limpeza-grafitis.html): Remoção de grafítis em paredes, muros, montras e portões.
+- [Trabalhos em Altura](https://limparte.com.pt/servicos/trabalhos-altura.html): Limpezas e reparações difíceis de alcançar, com gruas e plataforma elevatória próprias.
+
+## Informação
+
+- [Página inicial](https://limparte.com.pt/): serviços, trabalhos, garantia, zonas e perguntas frequentes
+- [Contacto](https://limparte.com.pt/contacto.html): formulário, telefone e WhatsApp
+- [Política de privacidade](https://limparte.com.pt/politica-privacidade.html)

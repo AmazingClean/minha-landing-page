@@ -39,9 +39,10 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/site.css?v=20270107">
-    <link rel="stylesheet" href="../assets/css/landing.css?v=20270107">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="../assets/css/site.css?v=20270109">
+    <link rel="stylesheet" href="../assets/css/landing.css?v=20270109">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://googletagmanager.com/gtag/js?id=G-1BK9EJC9Z5"></script>
@@ -60,19 +61,13 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
         "description": "Limpeza de painéis solares com água desmineralizada e escovas macias, sem detergentes e sem pisar os painéis.",
         "url": "https://limparte.com.pt/servicos/limpeza-paineis-solares.html",
         "serviceType": "Limpeza de Painéis Solares",
-        "provider": {
-            "@type": "LocalBusiness",
-            "name": "Amazingclean, Unipessoal Lda",
-            "telephone": "+351912320585",
-            "email": "geral@limparte.com.pt",
-            "url": "https://limparte.com.pt",
-            "areaServed": [
-                { "@type": "AdministrativeArea", "name": "Distrito do Porto" },
-                { "@type": "AdministrativeArea", "name": "Distrito de Aveiro" },
-                { "@type": "AdministrativeArea", "name": "Distrito de Braga" },
-                { "@type": "AdministrativeArea", "name": "Distrito de Viana do Castelo" }
-            ]
-        }
+        "provider": {"@type": "HomeAndConstructionBusiness", "@id": "https://limparte.com.pt/#empresa", "name": "Limparte", "url": "https://limparte.com.pt/", "image": "https://limparte.com.pt/media/limparte-partilha.jpg", "telephone": "+351912320585", "email": "geral@limparte.com.pt", "address": {"@type": "PostalAddress", "streetAddress": "R. da Cova da Andorinha 1080", "postalCode": "4570-425", "addressLocality": "Póvoa de Varzim", "addressCountry": "PT"}},
+        "areaServed": [
+            { "@type": "AdministrativeArea", "name": "Distrito do Porto" },
+            { "@type": "AdministrativeArea", "name": "Distrito de Aveiro" },
+            { "@type": "AdministrativeArea", "name": "Distrito de Braga" },
+            { "@type": "AdministrativeArea", "name": "Distrito de Viana do Castelo" }
+        ]
     }
     </script>
     <script type="application/ld+json">
@@ -166,7 +161,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
         <div class="env lp-cab-in">
             <a href="../index.html" class="marca" aria-label="Limparte — página inicial">LIMPARTE<span>.</span></a>
             <div class="lp-cab-acoes">
-                <a href="tel:+351912320585" class="lp-cab-tel" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg><span class="lp-cab-tel-txt"><span><span class="lp-cab-tel-r">Ligar</span> <b>912 320 585</b></span><small class="lp-cab-tel-custo">Chamada para rede móvel nacional</small></span></a>
+                <a href="tel:+351912320585" class="lp-cab-tel" aria-label="Ligar 912 320 585 Chamada para rede móvel nacional" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg><span class="lp-cab-tel-txt"><span><span class="lp-cab-tel-r">Ligar</span> <b>912 320 585</b></span><small class="lp-cab-tel-custo">Chamada para rede móvel nacional</small></span></a>
                 <a href="#pedido" class="btn btn-linha btn-pequeno lp-b-form">Visita grátis</a>
                 <a href="https://wa.me/351912320585?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Limpeza%20de%20Pain%C3%A9is%20Solares%20e%20gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis." class="btn btn-wa btn-pequeno lp-m-msg" target="_blank" rel="noopener" data-evento="click_whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> WhatsApp</a>
             </div>
@@ -176,7 +171,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
     <main id="conteudo">
         <section class="heroi heroi--servico lp-servico-heroi">
             <div class="heroi-fundo">
-                <img src="../media/paineis-1000.webp" srcset="../media/paineis-640.webp 640w, ../media/paineis-1000.webp 1000w" sizes="100vw" alt="" width="1000" height="799" fetchpriority="high" decoding="async">
+                <img src="../media/paineis-1000.webp" srcset="../media/paineis-640.webp 640w, ../media/paineis-800.webp 800w, ../media/paineis-1000.webp 1000w" sizes="100vw" alt="" width="1000" height="799" fetchpriority="high" decoding="async">
             </div>
             <div class="heroi-veu"></div>
 
@@ -252,7 +247,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
 
 <h2>Como limpamos</h2>
 
-<figure class="lp-foto-art"><img src="../media/paineis-640.webp" srcset="../media/paineis-640.webp 640w, ../media/paineis-1000.webp 1000w" sizes="(max-width: 1080px) calc(100vw - 32px), 1px" alt="Escovas rotativas da Limparte a limpar painéis solares, na ponta de uma vara" width="1000" height="799" loading="lazy" decoding="async"><figcaption>As nossas escovas em trabalho, numa cobertura</figcaption></figure>
+<figure class="lp-foto-art"><img src="../media/paineis-640.webp" srcset="../media/paineis-640.webp 640w, ../media/paineis-800.webp 800w, ../media/paineis-1000.webp 1000w" sizes="(max-width: 1080px) calc(100vw - 32px), 1px" alt="Escovas rotativas da Limparte a limpar painéis solares, na ponta de uma vara" width="1000" height="799" loading="lazy" decoding="async"><figcaption>As nossas escovas em trabalho, numa cobertura</figcaption></figure>
 
 <ul>
     <li><strong>1. Vemos o estado dos painéis.</strong> Se houver vidro partido, cabos expostos ou molduras com corrosão, fotografamos e avisamos antes de começar.</li>
@@ -347,7 +342,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                         </div>
                         <div class="lp-sucesso" hidden tabindex="-1" role="status" aria-live="polite">
                             <div class="lp-sucesso-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-visto"/></svg></div>
-                            <h3 data-s="titulo"></h3>
+                            <h3 data-s="titulo">Pedido enviado</h3>
                             <p data-s="texto"></p>
                             <a class="btn btn-wa" data-s="wa" href="https://wa.me/351912320585?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis%20para%3A%20Limpeza%20de%20Pain%C3%A9is%20Solares." target="_blank" rel="noopener" data-evento="click_whatsapp" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> <span>Abrir o WhatsApp</span></a>
                             <p class="lp-sucesso-extra" data-s="extra"></p>
@@ -389,6 +384,17 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                         <summary>E se o telhado for de difícil acesso?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg></summary>
                         <p>A vara chega a boa parte das casas a partir do chão ou de um ponto seguro. Quando não chega, usamos linha de vida ou a nossa plataforma elevatória. O acesso fica descrito no orçamento.</p>
                     </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="lp-bloco lp-bloco--alt lp-outros" aria-labelledby="outros-t">
+            <div class="env">
+                <h2 id="outros-t">Também fazemos</h2>
+                <div class="lp-outros-g">
+                    <a class="lp-outro" href="limpeza-telhados.html"><img src="../media/telhado-640.webp" alt="" width="640" height="640" loading="lazy" decoding="async"><span><strong>Limpeza de Telhados</strong><small>Sem alta pressão, com garantia escrita</small></span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg></a>
+                    <a class="lp-outro" href="vidros-altura-pavimentos.html"><img src="../media/vidros-640.webp" alt="" width="640" height="510" loading="lazy" decoding="async"><span><strong>Limpeza de Vidros</strong><small>Vidros em altura e pavimentos</small></span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg></a>
+                    <a class="lp-outro" href="limpeza-fachadas.html"><img src="../media/fachada-640.webp" alt="" width="640" height="512" loading="lazy" decoding="async"><span><strong>Limpeza de Fachadas</strong><small>Capoto, reboco, pedra e vidro</small></span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg></a>
                 </div>
             </div>
         </section>
@@ -473,7 +479,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                     </div>
                     <div class="lp-sucesso" hidden tabindex="-1" role="status" aria-live="polite">
                         <div class="lp-sucesso-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-visto"/></svg></div>
-                        <h3 data-s="titulo"></h3>
+                        <h3 data-s="titulo">Pedido enviado</h3>
                         <p data-s="texto"></p>
                         <a class="btn btn-wa" data-s="wa" href="https://wa.me/351912320585?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis%20para%3A%20Limpeza%20de%20Pain%C3%A9is%20Solares." target="_blank" rel="noopener" data-evento="click_whatsapp" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> <span>Abrir o WhatsApp</span></a>
                         <p class="lp-sucesso-extra" data-s="extra"></p>
@@ -485,11 +491,19 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
     </main>
 
     <footer class="lp-rodape">
-        <div class="env lp-rodape-in">
-            <a href="../index.html" class="marca" aria-label="Limparte — página inicial">LIMPARTE<span>.</span></a>
-            <div class="lp-rodape-txt">
-                <p>© 2026 Amazingclean, Unipessoal Lda · NIPC 517410281 · R. da Cova da Andorinha 1080, 4570-425 Póvoa de Varzim</p>
-                <p><a href="mailto:geral@limparte.com.pt">geral@limparte.com.pt</a> · <a href="../contacto.html">Contacto</a> · <a href="../politica-privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de reclamações</a></p>
+        <div class="env">
+            <div class="lp-rod-grelha">
+                <div class="lp-rod-marca">
+                    <a href="../index.html" class="marca" aria-label="Limparte — página inicial">LIMPARTE<span>.</span></a>
+                    <p>Limpeza técnica de telhados, fachadas e tudo o que está em altura. Porto, Braga, Norte Litoral e Centro.</p>
+                </div>
+                <nav class="lp-rod-serv" aria-label="Serviços"><h2>Serviços</h2><ul><li><a href="../servicos/limpeza-telhados.html">Limpeza de Telhados</a></li><li><a href="../servicos/limpeza-fachadas.html">Limpeza de Fachadas</a></li><li><a href="../servicos/caleiras-impermeabilizacao.html">Limpeza de Caleiras</a></li><li><a href="../servicos/limpeza-paineis-solares.html" aria-current="page">Limpeza de Painéis Solares</a></li><li><a href="../servicos/vidros-altura-pavimentos.html">Limpeza de Vidros</a></li><li><a href="../servicos/limpeza-grafitis.html">Limpeza de Grafítis</a></li><li><a href="../servicos/trabalhos-altura.html">Trabalhos em Altura</a></li></ul></nav>
+                <nav aria-label="Limparte"><h2>Limparte</h2><ul><li><a href="../index.html#trabalhos">Trabalhos</a></li><li><a href="../index.html#zonas">Garantia e zonas</a></li><li><a href="../index.html#faq">Perguntas</a></li><li><a href="../contacto.html">Contacto</a></li></ul></nav>
+                <div><h2>Fale connosco</h2><ul><li><a href="tel:+351912320585" data-evento="click_telefone">912 320 585</a><small>Chamada para rede móvel nacional</small></li><li><a href="mailto:geral@limparte.com.pt">geral@limparte.com.pt</a></li><li><small>Segunda a sexta, das 9h às 19h, exceto feriados e dias festivos</small></li></ul></div>
+            </div>
+            <div class="lp-rod-fim">
+                <p>© 2027 Amazingclean, Unipessoal Lda · NIPC 517410281 · R. da Cova da Andorinha 1080, 4570-425 Póvoa de Varzim</p>
+                <p><a href="../politica-privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de reclamações</a></p>
             </div>
         </div>
     </footer>
@@ -500,7 +514,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
         <a href="#pedido" class="btn btn-contorno lp-bb-form">Visita grátis</a>
     </div>
 
-    <script src="../assets/js/config.js?v=20270107"></script>
-    <script src="../assets/js/landing.js?v=20270107" defer></script>
+    <script src="../assets/js/config.js?v=20270109"></script>
+    <script src="../assets/js/landing.js?v=20270109" defer></script>
 </body>
 </html>

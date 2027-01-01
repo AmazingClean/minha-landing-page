@@ -39,9 +39,10 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/site.css?v=20270107">
-    <link rel="stylesheet" href="../assets/css/landing.css?v=20270107">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="../assets/css/site.css?v=20270109">
+    <link rel="stylesheet" href="../assets/css/landing.css?v=20270109">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://googletagmanager.com/gtag/js?id=G-1BK9EJC9Z5"></script>
@@ -62,19 +63,13 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
         "serviceType": "Limpeza de Telhados",
         "alternateName": ["Lavagem de Telhados", "Impermeabilização de Telhados"],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Limpeza e impermeabilização de telhados", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Limpeza de telhados em telha cerâmica sem alta pressão"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Limpeza de telhados em telha de betão"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Impermeabilização e hidrofugação de telhados"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Limpeza de telhados de moradias, prédios e armazéns"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Limpeza de telhados e caleiras"}}]},
-        "provider": {
-            "@type": "LocalBusiness",
-            "name": "Amazingclean, Unipessoal Lda",
-            "telephone": "+351912320585",
-            "email": "geral@limparte.com.pt",
-            "url": "https://limparte.com.pt",
-            "areaServed": [
-                { "@type": "AdministrativeArea", "name": "Distrito do Porto" },
-                { "@type": "AdministrativeArea", "name": "Distrito de Aveiro" },
-                { "@type": "AdministrativeArea", "name": "Distrito de Braga" },
-                { "@type": "AdministrativeArea", "name": "Distrito de Viana do Castelo" }
-            ]
-        }
+        "provider": {"@type": "HomeAndConstructionBusiness", "@id": "https://limparte.com.pt/#empresa", "name": "Limparte", "url": "https://limparte.com.pt/", "image": "https://limparte.com.pt/media/limparte-partilha.jpg", "telephone": "+351912320585", "email": "geral@limparte.com.pt", "address": {"@type": "PostalAddress", "streetAddress": "R. da Cova da Andorinha 1080", "postalCode": "4570-425", "addressLocality": "Póvoa de Varzim", "addressCountry": "PT"}},
+        "areaServed": [
+            { "@type": "AdministrativeArea", "name": "Distrito do Porto" },
+            { "@type": "AdministrativeArea", "name": "Distrito de Aveiro" },
+            { "@type": "AdministrativeArea", "name": "Distrito de Braga" },
+            { "@type": "AdministrativeArea", "name": "Distrito de Viana do Castelo" }
+        ]
     }
     </script>
     <script type="application/ld+json">
@@ -110,18 +105,18 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
     "mainEntity": [
         {
             "@type": "Question",
-            "name": "A lavagem de telhados a alta pressão estraga as telhas?",
+            "name": "Deve-se lavar o telhado? A alta pressão estraga as telhas?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Sim, e por isso nunca a utilizamos no seu telhado. Em telha cerâmica, o jato forte arranca o vidrado de superfície, deixa a telha porosa e força água por baixo da sobreposição para dentro da estrutura. Usamos exclusivamente softwashing a baixa pressão."
+                "text": "Se tem musgo ou líquenes, convém tratá-lo, porque seguram a água contra a telha. Mas sem alta pressão, que nunca utilizamos no seu telhado. Em telha cerâmica, o jato forte arranca o vidrado de superfície, deixa a telha porosa e força água por baixo da sobreposição para dentro da estrutura. Usamos exclusivamente softwashing a baixa pressão."
             }
         },
         {
             "@type": "Question",
-            "name": "Qual é o preço da lavagem de telhados e como funciona o orçamento?",
+            "name": "Quanto custa a limpeza de um telhado por m²?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "O preço varia com a área da cobertura, o tipo de telha (cerâmica, betão ou chapa), a inclinação e o acesso em altura, o grau de musgo e a impermeabilização aplicada. Combinamos consigo a visita técnica e entregamos o orçamento por escrito antes de começar."
+                "text": "Não damos um valor por m² sem ver, porque o preço varia com a área da cobertura, o tipo de telha (cerâmica, betão ou chapa), a inclinação e o acesso em altura, o grau de musgo e a impermeabilização aplicada. Combinamos consigo a visita técnica e entregamos o orçamento por escrito antes de começar."
             }
         },
         {
@@ -176,7 +171,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
         <div class="env lp-cab-in">
             <a href="../index.html" class="marca" aria-label="Limparte — página inicial">LIMPARTE<span>.</span></a>
             <div class="lp-cab-acoes">
-                <a href="tel:+351912320585" class="lp-cab-tel" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg><span class="lp-cab-tel-txt"><span><span class="lp-cab-tel-r">Ligar</span> <b>912 320 585</b></span><small class="lp-cab-tel-custo">Chamada para rede móvel nacional</small></span></a>
+                <a href="tel:+351912320585" class="lp-cab-tel" aria-label="Ligar 912 320 585 Chamada para rede móvel nacional" data-evento="click_telefone"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-telefone"/></svg><span class="lp-cab-tel-txt"><span><span class="lp-cab-tel-r">Ligar</span> <b>912 320 585</b></span><small class="lp-cab-tel-custo">Chamada para rede móvel nacional</small></span></a>
                 <a href="#pedido" class="btn btn-linha btn-pequeno lp-b-form">Visita grátis</a>
                 <a href="https://wa.me/351912320585?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20de%20Limpeza%20de%20Telhados%20e%20gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis." class="btn btn-wa btn-pequeno lp-m-msg" target="_blank" rel="noopener" data-evento="click_whatsapp"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> WhatsApp</a>
             </div>
@@ -186,7 +181,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
     <main id="conteudo">
         <section class="heroi heroi--servico lp-servico-heroi">
             <div class="heroi-fundo">
-                <img src="../media/telhado-1200.webp" srcset="../media/telhado-640.webp 640w, ../media/telhado-1200.webp 1200w, ../media/telhado-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1598" fetchpriority="high" decoding="async">
+                <img src="../media/telhado-1200.webp" srcset="../media/telhado-640.webp 640w, ../media/telhado-800.webp 800w, ../media/telhado-1200.webp 1200w, ../media/telhado-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1598" fetchpriority="high" decoding="async">
             </div>
             <div class="heroi-veu"></div>
 
@@ -203,7 +198,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                 </div>
 
                 <h1>Limpeza e Lavagem de Telhados</h1>
-                <p class="entrada"><strong>Não utilizamos alta pressão</strong>: o seu telhado é sempre protegido ao máximo. Somos uma empresa especializada em limpeza de telhados no Norte. Lavamos e impermeabilizamos com produtos profissionais e com as técnicas recomendadas, com conhecimento e dedicação a um trabalho bem feito.</p>
+                <p class="entrada"><strong>Não utilizamos alta pressão</strong>, para não estragar a telha. Somos uma empresa especializada em limpeza de telhados no Norte. Lavamos e impermeabilizamos com produtos profissionais e com as técnicas recomendadas, com conhecimento e dedicação a um trabalho bem feito.</p>
 
                 <div class="ctas">
                     <a href="#pedido" class="btn btn-lume">Pedir visita grátis <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg></a>
@@ -279,7 +274,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
 <li><strong>Telhado e caleiras na mesma obra:</strong> no final limpamos algerozes e ralos, para que nada entupa com as primeiras chuvas. Veja a <a href="caleiras-impermeabilizacao.html">limpeza de caleiras</a>.</li>
 </ul>
 
-<figure class="lp-obra"><img src="../media/telhado-plataforma-640.webp" srcset="../media/telhado-plataforma-640.webp 640w, ../media/telhado-plataforma-1000.webp 1000w" sizes="(max-width: 1080px) calc(100vw - 32px), 700px" alt="Telhado em duas fases do trabalho, com o cesto da plataforma elevatória da Limparte ao lado" width="1000" height="731" loading="lazy" decoding="async"><figcaption>Trabalho num telhado, com a nossa plataforma</figcaption></figure>
+<figure class="lp-obra"><img src="../media/telhado-plataforma-640.webp" srcset="../media/telhado-plataforma-640.webp 640w, ../media/telhado-plataforma-800.webp 800w, ../media/telhado-plataforma-1000.webp 1000w" sizes="(max-width: 1080px) calc(100vw - 32px), 700px" alt="Telhado em duas fases do trabalho, com o cesto da plataforma elevatória da Limparte ao lado" width="1000" height="731" loading="lazy" decoding="async"><figcaption>Trabalho num telhado, com a nossa plataforma</figcaption></figure>
 
 <h2>Como trabalhamos, passo a passo</h2>
 
@@ -392,7 +387,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                         </div>
                         <div class="lp-sucesso" hidden tabindex="-1" role="status" aria-live="polite">
                             <div class="lp-sucesso-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-visto"/></svg></div>
-                            <h3 data-s="titulo"></h3>
+                            <h3 data-s="titulo">Pedido enviado</h3>
                             <p data-s="texto"></p>
                             <a class="btn btn-wa" data-s="wa" href="https://wa.me/351912320585?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis%20para%3A%20Limpeza%20de%20Telhados." target="_blank" rel="noopener" data-evento="click_whatsapp" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> <span>Abrir o WhatsApp</span></a>
                             <p class="lp-sucesso-extra" data-s="extra"></p>
@@ -411,12 +406,12 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                 </div>
                 <div class="lp-faq-lista">
                     <details open>
-                        <summary>A lavagem de telhados a alta pressão estraga as telhas?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg></summary>
-                        <p>Sim, e por isso nunca a utilizamos no seu telhado. Em telha cerâmica, o jato forte arranca o vidrado de superfície, deixa a telha porosa e força água por baixo da sobreposição para dentro da estrutura. Usamos exclusivamente softwashing a baixa pressão.</p>
+                        <summary>Deve-se lavar o telhado? A alta pressão estraga as telhas?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg></summary>
+                        <p>Se tem musgo ou líquenes, convém tratá-lo, porque seguram a água contra a telha. Mas sem alta pressão, que nunca utilizamos no seu telhado. Em telha cerâmica, o jato forte arranca o vidrado de superfície, deixa a telha porosa e força água por baixo da sobreposição para dentro da estrutura. Usamos exclusivamente softwashing a baixa pressão.</p>
                     </details>
                     <details>
-                        <summary>Qual é o preço da lavagem de telhados e como funciona o orçamento?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg></summary>
-                        <p>O preço varia com a área da cobertura, o tipo de telha (cerâmica, betão ou chapa), a inclinação e o acesso em altura, o grau de musgo e a impermeabilização aplicada. Combinamos consigo a visita técnica e entregamos o orçamento por escrito antes de começar.</p>
+                        <summary>Quanto custa a limpeza de um telhado por m²?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg></summary>
+                        <p>Não damos um valor por m² sem ver, porque o preço varia com a área da cobertura, o tipo de telha (cerâmica, betão ou chapa), a inclinação e o acesso em altura, o grau de musgo e a impermeabilização aplicada. Combinamos consigo a visita técnica e entregamos o orçamento por escrito antes de começar.</p>
                     </details>
                     <details>
                         <summary>O telhado fica mesmo lavado e impermeabilizado?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg></summary>
@@ -438,6 +433,17 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                         <summary>Conseguem limpar o telhado, as caleiras e as fachadas na mesma intervenção?<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-baixo"/></svg></summary>
                         <p>Sim, e costuma ser a opção mais económica, porque se aproveitam a mesma deslocação e os mesmos meios de acesso em altura. Veja também a página da <a href="limpeza-fachadas.html">limpeza de fachadas</a>.</p>
                     </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="lp-bloco lp-bloco--alt lp-outros" aria-labelledby="outros-t">
+            <div class="env">
+                <h2 id="outros-t">Também fazemos</h2>
+                <div class="lp-outros-g">
+                    <a class="lp-outro" href="caleiras-impermeabilizacao.html"><img src="../media/caleira-beirado-640.webp" alt="" width="640" height="602" loading="lazy" decoding="async"><span><strong>Limpeza de Caleiras</strong><small>Limpeza e impermeabilização</small></span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg></a>
+                    <a class="lp-outro" href="limpeza-fachadas.html"><img src="../media/fachada-640.webp" alt="" width="640" height="512" loading="lazy" decoding="async"><span><strong>Limpeza de Fachadas</strong><small>Capoto, reboco, pedra e vidro</small></span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg></a>
+                    <a class="lp-outro" href="limpeza-paineis-solares.html"><img src="../media/paineis-640.webp" alt="" width="640" height="511" loading="lazy" decoding="async"><span><strong>Limpeza de Painéis Solares</strong><small>Água desmineralizada, sem riscar</small></span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-seta"/></svg></a>
                 </div>
             </div>
         </section>
@@ -522,7 +528,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
                     </div>
                     <div class="lp-sucesso" hidden tabindex="-1" role="status" aria-live="polite">
                         <div class="lp-sucesso-ico"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-visto"/></svg></div>
-                        <h3 data-s="titulo"></h3>
+                        <h3 data-s="titulo">Pedido enviado</h3>
                         <p data-s="texto"></p>
                         <a class="btn btn-wa" data-s="wa" href="https://wa.me/351912320585?text=Ol%C3%A1!%20Gostaria%20de%20pedir%20uma%20visita%20t%C3%A9cnica%20gr%C3%A1tis%20para%3A%20Limpeza%20de%20Telhados." target="_blank" rel="noopener" data-evento="click_whatsapp" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg> <span>Abrir o WhatsApp</span></a>
                         <p class="lp-sucesso-extra" data-s="extra"></p>
@@ -534,11 +540,19 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
     </main>
 
     <footer class="lp-rodape">
-        <div class="env lp-rodape-in">
-            <a href="../index.html" class="marca" aria-label="Limparte — página inicial">LIMPARTE<span>.</span></a>
-            <div class="lp-rodape-txt">
-                <p>© 2026 Amazingclean, Unipessoal Lda · NIPC 517410281 · R. da Cova da Andorinha 1080, 4570-425 Póvoa de Varzim</p>
-                <p><a href="mailto:geral@limparte.com.pt">geral@limparte.com.pt</a> · <a href="../contacto.html">Contacto</a> · <a href="../politica-privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> · <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de reclamações</a></p>
+        <div class="env">
+            <div class="lp-rod-grelha">
+                <div class="lp-rod-marca">
+                    <a href="../index.html" class="marca" aria-label="Limparte — página inicial">LIMPARTE<span>.</span></a>
+                    <p>Limpeza técnica de telhados, fachadas e tudo o que está em altura. Porto, Braga, Norte Litoral e Centro.</p>
+                </div>
+                <nav class="lp-rod-serv" aria-label="Serviços"><h2>Serviços</h2><ul><li><a href="../servicos/limpeza-telhados.html" aria-current="page">Limpeza de Telhados</a></li><li><a href="../servicos/limpeza-fachadas.html">Limpeza de Fachadas</a></li><li><a href="../servicos/caleiras-impermeabilizacao.html">Limpeza de Caleiras</a></li><li><a href="../servicos/limpeza-paineis-solares.html">Limpeza de Painéis Solares</a></li><li><a href="../servicos/vidros-altura-pavimentos.html">Limpeza de Vidros</a></li><li><a href="../servicos/limpeza-grafitis.html">Limpeza de Grafítis</a></li><li><a href="../servicos/trabalhos-altura.html">Trabalhos em Altura</a></li></ul></nav>
+                <nav aria-label="Limparte"><h2>Limparte</h2><ul><li><a href="../index.html#trabalhos">Trabalhos</a></li><li><a href="../index.html#zonas">Garantia e zonas</a></li><li><a href="../index.html#faq">Perguntas</a></li><li><a href="../contacto.html">Contacto</a></li></ul></nav>
+                <div><h2>Fale connosco</h2><ul><li><a href="tel:+351912320585" data-evento="click_telefone">912 320 585</a><small>Chamada para rede móvel nacional</small></li><li><a href="mailto:geral@limparte.com.pt">geral@limparte.com.pt</a></li><li><small>Segunda a sexta, das 9h às 19h, exceto feriados e dias festivos</small></li></ul></div>
+            </div>
+            <div class="lp-rod-fim">
+                <p>© 2027 Amazingclean, Unipessoal Lda · NIPC 517410281 · R. da Cova da Andorinha 1080, 4570-425 Póvoa de Varzim</p>
+                <p><a href="../politica-privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de reclamações</a></p>
             </div>
         </div>
     </footer>
@@ -549,7 +563,7 @@ window.limparteModo=modo;document.documentElement.setAttribute('data-modo',modo(
         <a href="#pedido" class="btn btn-contorno lp-bb-form">Visita grátis</a>
     </div>
 
-    <script src="../assets/js/config.js?v=20270107"></script>
-    <script src="../assets/js/landing.js?v=20270107" defer></script>
+    <script src="../assets/js/config.js?v=20270109"></script>
+    <script src="../assets/js/landing.js?v=20270109" defer></script>
 </body>
 </html>
